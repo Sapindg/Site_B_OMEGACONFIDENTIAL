@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITE B ARCHIVES - Acesso Restrito</title>
+    <style>
+        /* Estilos CSS para a Estética Futurista */
+        :root {
+            --cor-fundo: #0a0a0f;
+            --cor-primaria: #00ffcc; /* Neon ciano/verde */
+            --cor-secundaria: #ff0077; /* Magenta */
+            --cor-texto: #e0e0e0;
+            --fonte-tecnologica: 'Share Tech Mono', monospace;
+            --sombra-neon: 0 0 5px var(--cor-primaria), 0 0 10px var(--cor-primaria), 0 0 20px var(--cor-primaria), 0 0 40px rgba(0, 255, 204, 0.5);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: var(--fonte-tecnologica);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efeito de Scanline de Monitor Antigo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1) 0,
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            padding: 40px 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h1 {
+            color: var(--cor-primaria);
+            text-shadow: var(--sombra-neon);
+            font-size: 3em;
+            letter-spacing: 5px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid var(--cor-secundaria);
+            padding-bottom: 10px;
+        }
+
+        /* --- Estilos da Tela Inicial (Home) --- */
+
+        #home-screen {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .secao-btn {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+            padding: 30px;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            box-shadow: var(--sombra-neon);
+            width: 250px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .secao-btn:hover {
+            background-color: var(--cor-primaria);
+            color: var(--cor-fundo);
+            border-color: var(--cor-secundaria);
+            box-shadow: 0 0 10px var(--cor-secundaria), 0 0 20px var(--cor-secundaria);
+            transform: scale(1.05);
+        }
+
+        /* --- Estilos das Telas de Conteúdo --- */
+
+        .content-screen {
+            display: none; /* Inicialmente oculto */
+            width: 100%;
+            text-align: left;
+            padding: 20px;
+            border: 2px solid var(--cor-secundaria);
+            background-color: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 15px var(--cor-secundaria);
+            min-height: 50vh;
+        }
+
+        .content-screen h2 {
+            color: var(--cor-secundaria);
+            text-shadow: 0 0 5px var(--cor-secundaria);
+            border-bottom: 1px dashed var(--cor-primaria);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Botão Voltar */
+        .btn-voltar {
+            background-color: var(--cor-secundaria);
+            color: var(--cor-fundo);
+            border: none;
+            padding: 10px 20px;
+            font-family: var(--fonte-tecnologica);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 0 5px var(--cor-secundaria);
+        }
+
+        .btn-voltar:hover {
+            background-color: #ff3399;
+            box-shadow: 0 0 10px #ff3399;
+        }
+
+        /* --- Estilos do Formulário de Senha --- */
+
+        #password-prompt {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border: 1px solid var(--cor-primaria);
+            box-shadow: var(--sombra-neon);
+            max-width: 400px;
+            margin-top: 50px;
+        }
+
+        #password-prompt p {
+            color: var(--cor-secundaria);
+            margin-bottom: 15px;
+        }
+
+        #password-input {
+            background-color: #1a1a20;
+            border: 1px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+            padding: 10px;
+            font-size: 1em;
+            margin-bottom: 15px;
+            text-align: center;
+            box-shadow: 0 0 5px var(--cor-primaria) inset;
+        }
+
+        #password-error {
+            color: var(--cor-secundaria);
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Estilos específicos para Confidencialidades */
+        #confidencialidades-content {
+            border: 3px solid #ff0000; /* Borda de Ameaça/Restrição */
+            background-color: #1a0505; /* Fundo de Alerta */
+            padding: 30px;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        #confidencialidades-content h3 {
+            color: #ff0000;
+            text-shadow: 0 0 5px #ff0000;
+            text-align: center;
+            font-size: 1.5em;
+            animation: glitch 1.5s infinite;
+        }
+
+        #confidencialidades-content pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9em;
+            border-left: 3px solid var(--cor-primaria);
+            padding-left: 15px;
+            margin-top: 20px;
+            color: #ccc;
+        }
+
+        /* Estilos para o texto cifrado (Atualizações) */
+        #atualizacoes-content p {
+            font-size: 1.1em;
+            color: var(--cor-secundaria);
+            margin-top: 20px;
+            line-height: 2;
+            word-break: break-all;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffcc; transform: translate(0); }
+            20% { text-shadow: -2px -2px #ff0000, 2px 2px #00ffcc; transform: translate(-2px, 2px); }
+            40% { text-shadow: 4px 0 #ff0000, -4px 0 #00ffcc; transform: translate(4px); }
+            60% { text-shadow: -4px 4px #ff0000, 4px -4px #00ffcc; transform: translate(-4px, -4px); }
+            80% { text-shadow: 0 0 #ff0000, 0 0 #00ffcc; transform: translate(0); }
+            100% { text-shadow: 2px 0 #ff0000, -2px 0 #00ffcc; transform: translate(-2px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="main-title">SITE B ARCHIVES</h1>
+
+        <div id="home-screen">
+            <button class="secao-btn" data-target="atualizacoes">Atualizações</button>
+            <button class="secao-btn" data-target="audio-logs">Audio logs</button>
+            <button class="secao-btn" data-target="confidencialidades">Confidencialidades</button>
+        </div>
+
+        <div id="password-prompt">
+            <p>ACESSO RESTRITO. INFORME A SENHA DE AUTORIZAÇÃO:</p>
+            <input type="password" id="password-input" placeholder="SENHA" autocomplete="off">
+            <button onclick="verificarSenha()" class="btn-voltar">Acessar Arquivo</button>
+            <p id="password-error">ERRO DE AUTENTICAÇÃO. Acesso Negado.</p>
+        </div>
+
+        <div id="atualizacoes-screen" class="content-screen">
+            <h2>RELATÓRIO DE STATUS CRÍTICO</h2>
+            <p>
+                .... --- .--- . / .-. . -.-. -..- -.-- / . ... - .- ...- .- / . -..- - .-. . -- .- -- . -. - . / .- --. .. - .- -.. .- .-.-.- / - .. ...- . -- --- ... / -.. . / .- .--. .-.. .. -.-. .- .-. / ..- -- / --. .- ... / ... --- -. .. ..-. . .-. --- / .--. .- .-. .- / --- / .- -. .. -- .- .-.. --..-- / .- ... ... .. -- / ..-. .- --.. . -. -.. --- / --- / -- . ... -- -- --- / ... . / .- -.-. .- .-.. -- .- .-. .- .-.-.- / -. --- / ... . ..- / .--. .. --.- ..- . / -.. . / .- --. .. - .- -.-. .- --- --..-- / .-. . -.-. -..- -.-- / -.-. .- ..- ... --- ..- / --- / ..-. . .-. .. -- . -. - --- / -.. . / ----. .-.-.- --. ..- --. ..- ..... / ...- .. ... .. - .- -. - . ... --..-- / -.-. .- ..- ... .- -. -.. --- / --... .-.-.- ..--- ---.. ---.. / -- --- .-. - . ... .-.-.-
+            </p>
+            <button onclick="voltarHome()" class="btn-voltar">Voltar</button>
+        </div>
+
+        <div id="audio-logs-screen" class="content-screen">
+            <h2>REGISTRO DE ÁUDIO ENCRIPTADO</h2>
+            <audio controls src="rek.mp3" style="width: 100%; margin-top: 20px;"></audio>
+            <p style="text-align: center; margin-top: 10px;">Arquivo: rek.mp3</p>
+            <button onclick="voltarHome()" class="btn-voltar">Voltar</button>
+        </div>
+
+        <div id="confidencialidades-screen" class="content-screen">
+            <div id="confidencialidades-content">
+                <h3>CLASSIFICADO COMO NÍVEL ÔMEGA - CONFIDENCIALIDADE MÁXIMA</h3>
+                <pre>
+MEMORANDO INTERNO: COMUNICAÇÃO DE PROGRESSO DO PROJETO SPK/SPIKE
+SITE-B - ARQUIPÉLAGOS DE RECONSTRUÇÃO FAUNÍSTICA
+DATA: 29 de Novembro de 2071
+PARA: Funcionário [CENSURADO]
+(Setor de Biologia Aplicada - Subdivisão de Fauna Pré-Histórica de Grande Porte)
+DE: Autoridade [CENSURADO]
+(Direção Executiva de Pesquisa e Desenvolvimento)
+ASSUNTO: Atualização Crítica e Diretivas sobre o Projeto SPK (Spinosaurus Proelium Kratos) - Nome de Atração: SPIKE
+
+Prezado Funcionário [CENSURADO],
+Esta comunicação é de natureza altamente confidencial e destina-se exclusivamente ao seu conhecimento e ação. Você foi selecionado devido à sua posição estratégica e competência técnica dentro dos Arquipélagos de Reconstrução Faulnística (SITE-B).
+Confirmo que o Projeto SPK (Spinosaurus Proelium Kratos), conhecido para o público como Spike, alcançou uma fase crucial de desenvolvimento. Este projeto representa um avanço sem precedentes em nosso campo, visando a criação de um organismo de capacidade biológica superior com dupla finalidade:
+ * Atuar como uma Máquina de Guerra Biológica, fornecendo uma força de contenção ativa inigualável contra o espécime 'Recxy', uma das espécies mais perigosas e geneticamente superiores em nosso catálogo, em um cenário de falha de segurança ou fuga.
+ * Servir como a Atração Principal e o Pilar de Bilheteria de todo o parque temático faunístico, uma vez que sua força e aparência foram otimizadas para gerar o máximo de impacto visual e interesse público.
+As especificações do espécime são de interesse militar primário:
+ * Força Estrutural Extrema: Músculos e esqueleto otimizados para resistência e impacto massivos.
+ * Capacidade de Autorregeneração Acelerada: O Espécime SPK é projetado para ser tecnicamente imortal em cenários de combate.
+Para a concretização desta fase, as técnicas de fusão genética de protocolo C-Delta foram empregadas. Conforme estabelecido, a integridade do modelo genético requeria a introdução de material biológico humano compatível com alta performance física.
+O protocolo de coleta de amostra foi executado de forma deliberadamente mais brutal, visando a potência máxima da amostra. Um indivíduo do sexo masculino, de porte físico robusto e jovem, foi visado. O sujeito não foi apenas neutralizado, mas sim morto (Exitus Lethalis) através do método de eletrocussão em vida, o que assegurou a coleta da amostra sanguínea em seu estado mais potente para a mistura com o DNA primordial e o início efetivo do projeto.
+Sua função será supervisionar e documentar a fase inicial de maturação do espécime, garantindo que as modificações genéticas sejam mantidas e estabilizadas, seguindo as diretrizes anexas. Qualquer desvio ou falha na contenção do espécime será considerado uma violação de segurança nível Ômega, com consequências severas.
+Aguardamos seu relatório de progresso dentro de 72 horas.
+Estritamente Secreto,
+[CENSURADO]
+Autoridade Executiva
+SITE-B
+                </pre>
+            </div>
+            <button onclick="voltarHome()" class="btn-voltar">Voltar</button>
+        </div>
+    </div>
+
+    <script>
+        // Mapeamento das senhas por seção
+        const senhas = {
+            'atualizacoes': 'Om3ga',
+            'audio-logs': 'Phase',
+            'confidencialidades': 'SPK#001'
+        };
+
+        let secaoAtual = ''; // Armazena a seção que está sendo solicitada
+
+        const homeScreen = document.getElementById('home-screen');
+        const passwordPrompt = document.getElementById('password-prompt');
+        const passwordInput = document.getElementById('password-input');
+        const passwordError = document.getElementById('password-error');
+        const contentScreens = document.querySelectorAll('.content-screen');
+
+        // Adiciona listeners aos botões da tela inicial
+        document.querySelectorAll('.secao-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                secaoAtual = e.target.getAttribute('data-target');
+                iniciarPromptSenha();
+            });
+        });
+
+        // Exibe o prompt de senha
+        function iniciarPromptSenha() {
+            homeScreen.style.display = 'none';
+            passwordPrompt.style.display = 'flex';
+            passwordInput.value = ''; // Limpa o campo de senha
+            passwordError.style.display = 'none';
+        }
+
+        // Verifica a senha digitada
+        function verificarSenha() {
+            const senhaDigitada = passwordInput.value.trim();
+            const senhaCorreta = senhas[secaoAtual];
+
+            if (senhaDigitada === senhaCorreta) {
+                // Senha correta, exibe o conteúdo
+                passwordPrompt.style.display = 'none';
+                mostrarConteudo(secaoAtual);
+            } else {
+                // Senha incorreta, exibe erro
+                passwordError.style.display = 'block';
+            }
+        }
+
+        // Exibe o conteúdo da seção
+        function mostrarConteudo(id) {
+            // Oculta todas as telas de conteúdo
+            contentScreens.forEach(screen => {
+                screen.style.display = 'none';
+            });
+            // Exibe a tela de conteúdo correta
+            document.getElementById(id + '-screen').style.display = 'block';
+        }
+
+        // Volta para a tela inicial
+        function voltarHome() {
+            // Oculta todas as telas de conteúdo e o prompt de senha
+            contentScreens.forEach(screen => {
+                screen.style.display = 'none';
+            });
+            passwordPrompt.style.display = 'none';
+
+            // Exibe a tela inicial
+            homeScreen.style.display = 'flex';
+            secaoAtual = ''; // Reseta a seção
+        }
+
+        // Ocultar todas as telas de conteúdo ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            contentScreens.forEach(screen => {
+                screen.style.display = 'none';
+            });
+        });
+
+    </script>
+</body>
+</html>
